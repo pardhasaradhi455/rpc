@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package main;
+
+option go_package = "github.com/pardhasaradhi455/rpc;rpc";
+
+service TheatreService {
+  rpc UpdateMovie(Seat) returns (UpdateResponse) {}
+  rpc GetAllMovies(GetRequest) returns (Collection) {}
+}
+
+message Seat {
+  string booking_id = 1;
+  int32 seat_number = 2;
+  string theatre_name = 3;
+  string movie_name = 4;
+  string show_time = 5;
+  string status = 6;
+}
+
+message UpdateResponse {
+  bool status = 1;
+}
+
+message GetRequest {}
+
+message Collection {
+  map<string, Movie> movies = 1;
+}
+
+message Movie {
+  string language = 1;
+  int32 runtime = 2;
+  map<string, Theatre> theatres = 3;
+}
+
+message Theatre {
+  int32 screen_number = 1;
+  map<string, Show> shows = 2;
+}
+
+message Show {
+  int32 seats = 1;
+  repeated int32 occupied = 2;
+}
